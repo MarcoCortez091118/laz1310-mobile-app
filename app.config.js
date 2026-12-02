@@ -36,6 +36,8 @@ module.exports = ({ config }) => ({
     },
     infoPlist: {
       UIBackgroundModes: ['remote-notification'],
+      // Only iOS platform/exempt encryption; reviewed for this distribution.
+      ...(appStoreOnly ? { ITSAppUsesNonExemptEncryption: false } : {}),
     },
     ...(googleServiceInfoPlist
       ? { googleServicesFile: googleServiceInfoPlist }

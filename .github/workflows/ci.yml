@@ -34,7 +34,7 @@ jobs:
           node-version: 24
 
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
 
       - name: Set up Python for native icon verification
         uses: actions/setup-python@v5
@@ -89,6 +89,9 @@ jobs:
 
       - name: Verify isolated iOS distribution config and Android regression
         run: npm run check:ios-distribution
+
+      - name: Verify iOS native config mods with a synthetic Firebase plist
+        run: npm run check:ios-preflight -- --fixture
 
       - name: Export web smoke build
         run: npx expo export --platform web --output-dir dist-ci

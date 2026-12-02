@@ -7,4 +7,12 @@
 - Verify physical iPhone: fresh start, sign in/out with Google and email, session restoration, App Check/FastAPI, stream background playback, push and request account deletion. Before App Store submission, separately implement native Sign in with Apple including nonce and real token revocation/account deletion lifecycle; the Firebase provider alone does not enable the UI. Do not submit until human QA, CI and review requirements are complete.
 - Rollback: revert this PR; no backend, Android Play Store or production credential changes.
 
-RNFirebase 26 defaults to SwiftPM on modern React Native. For these profiles, explicitly disable SwiftPM for Firebase and use CocoaPods with static frameworks so the existing Google Sign-In SDK does not introduce overlapping Firebase/Google dependency managers.
+## Preflight before a cloud build
+- Use `npm ci` (the tracked package-lock is authoritative). Do not skip EAS lockfile checks or use --legacy-peer-deps. Reanimated, Worklets and Gesture Handler are aligned with SDK 57 to avoid incompatible automatic peer resolution.
+- Keep the production File Secret in EAS. Separately download the same Firebase iOS plist on your Mac, outside the repository, and export its absolute path as `GOOGLE_SERVICE_INFO_PLIST`.
+- With the variable exported, run `npx eas-cli@latest env:exec production "npm run check:ios-preflight"`. This reads the production Google web client ID, validates local Firebase file identity and invokes the actual Expo native config introspection. It does not launch a build or print credentials.
+- CI runs the same check with `--fixture` using dummy values and validates frozen npm installation. Once both checks pass, run `npx eas-cli@latest build --platform ios --profile appstore`.
+- The app-store profile explicitly sets `ITSAppUsesNonExemptEncryption=false` based on the operator's standard/exempt encryption answer. Re-evaluate if crypto dependencies or usage change; the declaration applies to linked libraries as well.
+- Build version source is local, preserving the prior build-number model. Do not change existing Android credentials.
+
+This validates native configuration generation, not a full Xcode archive. A physical iPhone/TestFlight smoke test and the Sign in with Apple/deletion/revocation release gate above remain required.

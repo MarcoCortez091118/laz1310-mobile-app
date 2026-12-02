@@ -20,7 +20,8 @@
     "check:background-brush": "node scripts/check-background-brush.mjs",
     "check:prizes-label": "node --test scripts/check-prizes-label.mjs",
     "check:account-deletion": "node scripts/check-account-deletion.mjs",
-    "check:ios-distribution": "node --test scripts/check-ios-distribution.mjs"
+    "check:ios-distribution": "node --test scripts/check-ios-distribution.mjs",
+    "check:ios-preflight": "node scripts/check-ios-preflight.cjs"
   },
   "dependencies": {
     "@expo-google-fonts/barlow-condensed": "^0.4.1",
@@ -49,7 +50,10 @@
     "react-native-safe-area-context": "~5.7.0",
     "react-native-screens": "~4.26.0",
     "react-native-web": "^0.21.0",
-    "@react-native-google-signin/google-signin": "^16.1.5"
+    "@react-native-google-signin/google-signin": "^16.1.5",
+    "react-native-reanimated": "4.5.1",
+    "react-native-worklets": "0.10.1",
+    "react-native-gesture-handler": "~2.32.0"
   },
   "devDependencies": {
     "@types/react": "~19.2.14",

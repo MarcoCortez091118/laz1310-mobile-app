@@ -10,14 +10,17 @@ function config(overrides) {
   Object.assign(env, overrides);
   return JSON.parse(execFileSync(process.execPath, ['-e', "console.log(JSON.stringify(require('./app.config.js')({config:{}})))"], { env, encoding:'utf8' }));
 }
-const profile = JSON.parse(readFileSync('eas.json', 'utf8')).build;
+const eas = JSON.parse(readFileSync('eas.json', 'utf8'));
+const profile = eas.build;
 test('App Store profile is isolated and resolves locally without encrypted files', () => {
+  assert.equal(eas.cli.appVersionSource, 'local');
   assert.equal(profile.appstore.extends, 'production');
   assert.equal(profile.appstore.env.LAZ_STORE_TARGET, 'ios');
   assert.equal(profile.production.environment, 'production');
   assert.equal(profile.production.autoIncrement, true);
   const c = config({ LAZ_STORE_TARGET:'ios' });
   assert.equal(c.ios.bundleIdentifier, 'com.neuromarket.laz1310');
+  assert.equal(c.ios.infoPlist.ITSAppUsesNonExemptEncryption, false);
   assert.equal(c.ios.entitlements['aps-environment'], 'production');
   assert.deepEqual(c.plugins.find(p => Array.isArray(p) && p[0] === '@react-native-firebase/app'), ['@react-native-firebase/app', {ios:{disableSPM:true}}]);
   assert.equal(c.ios.entitlements['com.apple.developer.devicecheck.appattest-environment'], 'production');
