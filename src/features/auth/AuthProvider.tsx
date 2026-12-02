@@ -17,6 +17,7 @@ import {
 } from './api';
 import {
   FirebaseUser,
+  firebaseAuth,
   getFirebaseSecurityTokens,
   observeFirebaseUser,
   registerFirebaseEmail,
@@ -27,6 +28,7 @@ import {
   updateFirebaseDisplayName,
 } from './firebase';
 import { detachPushDeviceBeforeSignOut } from '../notifications/device';
+import { signInApple } from './apple';
 import { clearGoogleAccountSelection, signInFirebaseGoogle } from './google';
 import { PRIVACY_POLICY_VERSION } from '../privacy/policy';
 import { atAuthStage, authFailureInfo } from './diagnostics';
@@ -52,6 +54,7 @@ interface AuthContextValue {
   ) => Promise<void>;
   signInWithEmail: (email: string, password: string) => Promise<void>;
   signInWithGoogle: () => Promise<boolean>;
+  signInWithApple: () => Promise<boolean>;
   signOut: () => Promise<void>;
   updateDisplayName: (displayName: string) => Promise<void>;
   refreshProfile: () => Promise<void>;
@@ -205,6 +208,15 @@ export function AuthProvider({ children }: PropsWithChildren) {
     return true;
   }, [synchronize]);
 
+  const signInWithApple = useCallback(async (): Promise<boolean> => {
+    let user: FirebaseUser | null;
+    try { user = await signInApple(firebaseAuth()); }
+    catch (error) { throw atAuthStage('apple-credential', error); }
+    if (!user) return false;
+    await synchronize(user);
+    return true;
+  }, [synchronize]);
+
   const signOut = useCallback(async () => {
     const wasGoogleUser = firebaseUser?.providerData.some(
       (provider) => provider.providerId === 'google.com',
@@ -270,6 +282,7 @@ export function AuthProvider({ children }: PropsWithChildren) {
       registerWithEmail,
       signInWithEmail,
       signInWithGoogle,
+      signInWithApple,
       signOut,
       updateDisplayName,
       refreshProfile,
@@ -286,6 +299,7 @@ export function AuthProvider({ children }: PropsWithChildren) {
       acceptPrivacyPolicyConsent,
       signInWithEmail,
       signInWithGoogle,
+      signInWithApple,
       signOut,
       status,
       updateDisplayName,

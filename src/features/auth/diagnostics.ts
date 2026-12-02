@@ -6,6 +6,7 @@
  * SDK error code, HTTP status and the API-generated request ID.
  */
 export type AuthFailureStage =
+  | 'apple-credential'
   | 'google-services'
   | 'google-account'
   | 'google-credentials'

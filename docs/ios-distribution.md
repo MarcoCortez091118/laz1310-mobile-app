@@ -16,3 +16,7 @@
 - Build version source is local, preserving the prior build-number model. Do not change existing Android credentials.
 
 This validates native configuration generation, not a full Xcode archive. A physical iPhone/TestFlight smoke test and the Sign in with Apple/deletion/revocation release gate above remain required.
+
+### Sign in with Apple release gate
+
+Enable Sign in with Apple for the existing App ID and the Apple provider in Firebase Authentication. Regenerate the provisioning profile with the Apple sign-in entitlement if needed. Run npm run check:apple-auth and the native preflight with the real production plist before the next build. On TestFlight, verify initial sign-in, returning sign-in, cancellation, session synchronization and account deletion request with Apple reauthentication and token revocation. The protected FastAPI deletion request remains the authority; pending review is not completed deletion. Verify Google and email on iOS and Android. Do not submit until these checks pass.

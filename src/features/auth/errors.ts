@@ -22,6 +22,12 @@ export function authErrorMessage(error: unknown, language: AppLanguage = 'es') {
   }
 
   const code = String(error.code);
+  if (diagnostic?.stage === 'apple-credential') {
+    if (code === 'auth/account-exists-with-different-credential') {
+      return english ? 'This account uses another sign-in method. Sign in with that method first.' : 'Esta cuenta utiliza otro método de acceso. Ingresa primero con ese método.';
+    }
+    return (english ? 'Apple sign-in could not be completed. Try again or contact support.' : 'No pudimos completar el acceso con Apple. Reintenta o contacta a soporte.') + suffix;
+  }
 
   switch (code) {
     case 'auth/google-native-required':

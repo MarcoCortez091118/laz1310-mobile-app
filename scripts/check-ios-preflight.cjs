@@ -70,6 +70,7 @@ try {
   assert.equal(ios.bundleIdentifier === expectedBundle, true, 'Unexpected iOS Bundle ID.');
   assert.equal(/^[1-9][0-9]*$/.test(ios.buildNumber ?? ''), true, 'Invalid iOS build number.');
   assert.equal(info.ITSAppUsesNonExemptEncryption === false, true, 'Missing export compliance declaration.');
+  assert.deepEqual(entitlement['com.apple.developer.applesignin'], ['Default'], 'Missing Sign in with Apple entitlement.');
   assert.equal(entitlement['aps-environment'] === 'production', true, 'Missing production APNs entitlement.');
   assert.equal(entitlement['com.apple.developer.devicecheck.appattest-environment'] === 'production', true, 'Missing production App Attest entitlement.');
   const schemes = (info.CFBundleURLTypes ?? []).flatMap(item => item.CFBundleURLSchemes ?? []);

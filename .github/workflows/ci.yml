@@ -87,6 +87,9 @@ jobs:
       - name: Verify account deletion request flow and protected API contract
         run: npm run check:account-deletion
 
+      - name: Verify Apple authentication and safe revocation
+        run: npm run check:apple-auth
+
       - name: Verify isolated iOS distribution config and Android regression
         run: npm run check:ios-distribution
 

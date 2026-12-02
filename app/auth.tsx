@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { AppleSignInButton } from '../src/components/AppleSignInButton';
 import { BrandLogo } from '../src/components/BrandLogo';
 import { PrimaryButton } from '../src/components/PrimaryButton';
 import { useAuth } from '../src/features/auth/AuthProvider';
@@ -31,7 +32,7 @@ type Step =
 
 export default function AuthScreen() {
   const router = useRouter();
-  const { isAuthenticated, status, registerWithEmail, signInWithEmail, signInWithGoogle } = useAuth();
+  const { isAuthenticated, status, registerWithEmail, signInWithEmail, signInWithGoogle, signInWithApple } = useAuth();
   const { colors } = useAppTheme();
   const { language } = useLanguage();
   const english = language === 'en';
@@ -132,6 +133,19 @@ export default function AuthScreen() {
     }
   };
 
+  const loginApple = async () => {
+    if (submitting) return;
+    setSubmitting(true);
+    setFormError(null);
+    try {
+      if (await signInWithApple()) router.replace('/profile');
+    } catch (error) {
+      const diagnostic = authFailureInfo(error);
+      if (diagnostic) console.warn('LAZ_AUTH_APPLE_FAILURE', diagnostic);
+      setFormError(authErrorMessage(error, language));
+    } finally { setSubmitting(false); }
+  };
+
   const googleButton = (
     <Pressable
       accessibilityRole="button"
@@ -181,6 +195,7 @@ export default function AuthScreen() {
             <PrimaryButton label={english ? 'Create account' : 'Crear cuenta'} onPress={() => { setFormError(null); setStep('registerEmail'); }} />
             <PrimaryButton label={english ? 'I already have an account' : 'Ya tengo cuenta'} onPress={() => { setFormError(null); setStep('loginEmail'); }} secondary />
             {googleButton}
+            <AppleSignInButton busy={submitting} onPress={() => void loginApple()} />
           </View>
           {formError ? (
             <View style={[styles.errorCard, { backgroundColor: colors.surfaceElevated, borderColor: colors.border }]}>
@@ -322,6 +337,7 @@ export default function AuthScreen() {
                 {english ? 'OR SIGN IN WITH' : 'O INICIA SESIÓN CON'}
               </Text>
               {googleButton}
+            <AppleSignInButton busy={submitting} onPress={() => void loginApple()} />
             </>
           ) : null}
           {step === 'registerEmail' ? <PrimaryButton disabled={!email.trim().includes('@')} label={english ? 'Next' : 'Siguiente'} onPress={() => setStep('registerPassword')} /> : null}
