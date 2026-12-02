@@ -87,6 +87,9 @@ jobs:
       - name: Verify account deletion request flow and protected API contract
         run: npm run check:account-deletion
 
+      - name: Verify isolated iOS distribution config and Android regression
+        run: npm run check:ios-distribution
+
       - name: Export web smoke build
         run: npx expo export --platform web --output-dir dist-ci
 

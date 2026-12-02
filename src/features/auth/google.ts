@@ -47,7 +47,9 @@ export async function signInFirebaseGoogle(): Promise<User | null> {
         ? { webClientId }
         : {},
     );
-    await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true });
+    if (Platform.OS === 'android') {
+      await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true });
+    }
   } catch (error) {
     throw atAuthStage('google-services', error);
   }
