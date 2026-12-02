@@ -28,6 +28,7 @@ module.exports = ({ config }) => ({
   icon: './assets/brand/la-z-launcher-icon.png',
   ios: {
     supportsTablet: false,
+    usesAppleSignIn: true,
     bundleIdentifier: 'com.neuromarket.laz1310',
     ...(appStoreOnly ? { buildNumber: iosBuildNumber } : {}),
     entitlements: {
@@ -36,6 +37,8 @@ module.exports = ({ config }) => ({
     },
     infoPlist: {
       UIBackgroundModes: ['remote-notification'],
+      // Only iOS platform/exempt encryption; reviewed for this distribution.
+      ...(appStoreOnly ? { ITSAppUsesNonExemptEncryption: false } : {}),
     },
     ...(googleServiceInfoPlist
       ? { googleServicesFile: googleServiceInfoPlist }
@@ -52,6 +55,7 @@ module.exports = ({ config }) => ({
   },
   plugins: [
     'expo-router',
+    'expo-apple-authentication',
     ['@react-native-firebase/app', { ios: { disableSPM: true } }],
     '@react-native-google-signin/google-signin',
     '@react-native-firebase/auth',

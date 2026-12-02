@@ -15,6 +15,8 @@ import { PrimaryButton } from '../../../src/components/PrimaryButton';
 import { ScreenHeader } from '../../../src/components/ScreenHeader';
 import { useAuth } from '../../../src/features/auth/AuthProvider';
 import { requestBusinessAccountDeletion } from '../../../src/features/auth/api';
+import { requestDeletionWithApple } from '../../../src/features/auth/apple';
+import { firebaseAuth } from '../../../src/features/auth/firebase';
 import { getFirebaseSecurityTokens } from '../../../src/features/auth/firebase';
 import { useLanguage } from '../../../src/i18n/LanguageProvider';
 import { useAppTheme } from '../../../src/theme/ThemeProvider';
@@ -116,9 +118,13 @@ export default function AccountScreen() {
             setWorking(true);
             setMessage(null);
             setError(null);
-            void getFirebaseSecurityTokens(true)
-              .then((tokens) => requestBusinessAccountDeletion(tokens))
-              .then((request) => {
+            void (async () => {
+              const request = await requestDeletionWithApple(firebaseAuth(), async () => {
+                const tokens = await getFirebaseSecurityTokens(true);
+                return requestBusinessAccountDeletion(tokens);
+              });
+              if (!request) return;
+
                 setMessage(
                   request.status === 'pending_verification'
                     ? (english
@@ -128,15 +134,13 @@ export default function AccountScreen() {
                         ? 'Request registered and pending review. For follow-up, contact sales@laz1310.com.'
                         : 'Solicitud registrada y pendiente de revisión. Para dar seguimiento, escribe a sales@laz1310.com.'),
                 );
-              })
-              .catch((requestError: unknown) => {
-                setError(
-                  requestError instanceof Error
-                    ? requestError.message
-                    : english
-                      ? 'Your request could not be registered.'
-                      : 'No se pudo registrar tu solicitud.',
-                );
+              })().catch((requestError: unknown) => {
+                const code = (requestError as { code?: string } | null)?.code;
+                setError(code === 'auth/apple-revocation-requires-ios'
+                  ? (english ? 'Complete this request on your iPhone or contact support.' : 'Completa esta solicitud en tu iPhone o contacta a soporte.')
+                  : code === 'auth/apple-revocation-pending'
+                    ? (english ? 'Request registered, but Apple authorization was not revoked. Try the same request again or contact support.' : 'Solicitud registrada, pero no se pudo revocar la autorización de Apple. Reintenta la misma solicitud o contacta a soporte.')
+                    : (english ? 'We could not complete the request. Try again or contact support.' : 'No pudimos completar la solicitud. Reintenta o contacta a soporte.'));
               })
               .finally(() => setWorking(false));
           },
