@@ -1,7 +1,20 @@
 const googleServicesFile = process.env.GOOGLE_SERVICES_JSON;
 const googleServiceInfoPlist = process.env.GOOGLE_SERVICE_INFO_PLIST;
+const appStoreOnly = process.env.LAZ_STORE_TARGET === 'ios';
 const productionPush =
-  process.env.EAS_BUILD_PROFILE === 'production' || process.env.NODE_ENV === 'production';
+  appStoreOnly || process.env.EAS_BUILD_PROFILE === 'production' || process.env.NODE_ENV === 'production';
+const iosBuildNumber = process.env.LAZ_IOS_BUILD_NUMBER ?? '1';
+if (appStoreOnly && !/^[1-9][0-9]*$/.test(iosBuildNumber)) {
+  throw new Error('LAZ_IOS_BUILD_NUMBER must be a positive integer.');
+}
+if (process.env.EAS_BUILD === 'true') {
+  if (appStoreOnly && process.env.EAS_BUILD_PLATFORM !== 'ios') {
+    throw new Error('The appstore profile supports iOS builds only.');
+  }
+  if (productionPush && process.env.EAS_BUILD_PLATFORM === 'ios' && !googleServiceInfoPlist) {
+    throw new Error('Production iOS Firebase requires GOOGLE_SERVICE_INFO_PLIST.');
+  }
+}
 
 module.exports = ({ config }) => ({
   ...config,
@@ -16,8 +29,10 @@ module.exports = ({ config }) => ({
   ios: {
     supportsTablet: false,
     bundleIdentifier: 'com.neuromarket.laz1310',
+    ...(appStoreOnly ? { buildNumber: iosBuildNumber } : {}),
     entitlements: {
       'aps-environment': productionPush ? 'production' : 'development',
+      ...(productionPush ? { 'com.apple.developer.devicecheck.appattest-environment': 'production' } : {}),
     },
     infoPlist: {
       UIBackgroundModes: ['remote-notification'],
@@ -29,7 +44,7 @@ module.exports = ({ config }) => ({
   android: {
     package: 'com.neuromarket.laz1310',
     permissions: ['android.permission.POST_NOTIFICATIONS'],
-    ...(googleServicesFile ? { googleServicesFile } : {}),
+    ...(!appStoreOnly && googleServicesFile ? { googleServicesFile } : {}),
     adaptiveIcon: {
       foregroundImage: './assets/brand/la-z-adaptive-foreground.png',
       backgroundColor: '#050101',
@@ -37,7 +52,7 @@ module.exports = ({ config }) => ({
   },
   plugins: [
     'expo-router',
-    '@react-native-firebase/app',
+    ['@react-native-firebase/app', { ios: { disableSPM: true } }],
     '@react-native-google-signin/google-signin',
     '@react-native-firebase/auth',
     '@react-native-firebase/app-check',
@@ -77,7 +92,7 @@ module.exports = ({ config }) => ({
   extra: {
     ...config.extra,
     firebaseNativeConfigured: Boolean(
-      googleServicesFile || googleServiceInfoPlist,
+      (appStoreOnly ? googleServiceInfoPlist : googleServicesFile || googleServiceInfoPlist),
     ),
     eas: {
       ...(config.extra?.eas ?? {}),

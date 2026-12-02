@@ -21,6 +21,14 @@
     "production": {
       "autoIncrement": true,
       "environment": "production"
+    },
+    "appstore": {
+      "extends": "production",
+      "distribution": "store",
+      "autoIncrement": false,
+      "env": {
+        "LAZ_STORE_TARGET": "ios"
+      }
     }
   }
 }
