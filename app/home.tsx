@@ -148,7 +148,7 @@ export default function HomeScreen() {
             onPress={() => router.push('/programs')}
             style={({ pressed }) => ({ opacity: pressed ? 0.7 : programs.length ? 1 : 0.45 })}
           >
-            <Text style={[styles.seeAll, { color: colors.red }]}>
+            <Text style={[styles.seeAll, { color: colors.accentText }]}>
               {english ? 'See all →' : 'Ver todos →'}
             </Text>
           </Pressable>

@@ -55,7 +55,7 @@ export default function PrivacyPolicyScreen() {
               ? 'Read how NeuroMarket processes information when you use LA Z 1310. For questions, contact Support@neuromarket.io.'
               : 'Conoce cómo NeuroMarket trata la información al usar LA Z 1310. Para consultas, escribe a Support@neuromarket.io.'}
           </Text>
-          <Text style={[styles.version, { color: colors.red }]}>
+          <Text style={[styles.version, { color: colors.accentText }]}>
             VERSION · {PRIVACY_POLICY_VERSION}
           </Text>
         </View>

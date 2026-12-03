@@ -108,7 +108,7 @@ export function BottomNavigation() {
                   isRadio
                     ? '#FEFEFE'
                     : active
-                      ? colors.red
+                      ? colors.accentText
                       : colors.gray
                 }
                 name={active ? item.iconActive : item.icon}
@@ -118,7 +118,7 @@ export function BottomNavigation() {
             <Text
               style={[
                 styles.label,
-                { color: active ? colors.red : colors.gray },
+                { color: active ? colors.accentText : colors.gray },
                 active && styles.activeLabel,
               ]}
             >

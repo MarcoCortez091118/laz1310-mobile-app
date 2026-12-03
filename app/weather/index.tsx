@@ -154,6 +154,9 @@ export default function WeatherListScreen() {
                   })
                 : null;
 
+              const foreground = visual ? colors.onAccent : colors.white;
+              const mutedForeground = visual ? 'rgba(254,254,254,0.72)' : colors.muted;
+
               return (
                 <Pressable
                   accessibilityLabel={`${english ? 'View weather for' : 'Ver clima de'} ${location.city}`}
@@ -207,7 +210,7 @@ export default function WeatherListScreen() {
                   ) : null}
                   <View style={styles.cityCopy}>
                     <View style={styles.cityTitleRow}>
-                      <Text style={styles.cityTitle}>{location.city}</Text>
+                      <Text style={[styles.cityTitle, { color: foreground }]}>{location.city}</Text>
                       {location.primary ? (
                         <View style={[styles.primaryBadge, { backgroundColor: colors.red }]}>
                           <Text style={styles.primaryBadgeText}>{english ? 'PRIMARY' : 'PRINCIPAL'}</Text>
@@ -215,8 +218,8 @@ export default function WeatherListScreen() {
                       ) : null}
                     </View>
 
-                    <Text style={styles.cityTime}>{localTimeLabel(location.timezone, language)}</Text>
-                    <Text style={styles.condition}>
+                    <Text style={[styles.cityTime, { color: mutedForeground }]}>{localTimeLabel(location.timezone, language)}</Text>
+                    <Text style={[styles.condition, { color: foreground }]}>
                       {current
                         ? conditionLabel(current.conditionCode, language)
                         : english
@@ -224,15 +227,15 @@ export default function WeatherListScreen() {
                           : 'Temporalmente no disponible'}
                     </Text>
                     {weather?.stale ? (
-                      <Text style={styles.stale}>{english ? 'CACHED DATA' : 'DATOS EN CACHÉ'}</Text>
+                      <Text style={[styles.stale, { color: foreground }]}>{english ? 'CACHED DATA' : 'DATOS EN CACHÉ'}</Text>
                     ) : null}
                   </View>
 
                   <View style={styles.tempColumn}>
-                    <Text style={styles.temperature}>
+                    <Text style={[styles.temperature, { color: foreground }]}>
                       {current ? displayTemperature(current.temperatureC, unit) + '°' : '—'}
                     </Text>
-                    <Text style={styles.highLow}>
+                    <Text style={[styles.highLow, { color: foreground }]}>
                       {current
                         ? `H:${displayTemperature(current.highC, unit)}° L:${displayTemperature(current.lowC, unit)}°`
                         : english
@@ -242,7 +245,7 @@ export default function WeatherListScreen() {
                   </View>
 
                   <Ionicons
-                    color="rgba(254,254,254,0.88)"
+                    color={foreground}
                     name={icon}
                     size={30}
                     style={styles.weatherIcon}
@@ -294,15 +297,15 @@ const styles = StyleSheet.create({
   cardCloudFront: { height: 48, right: -8, top: 76, width: 132 },
   cityCopy: { flex: 1, justifyContent: 'space-between', paddingRight: 110 },
   cityTitleRow: { alignItems: 'center', flexDirection: 'row', gap: 8 },
-  cityTitle: { color: '#FEFEFE', fontFamily: fonts.displayExtraBold, fontSize: 26 },
+  cityTitle: { fontFamily: fonts.displayExtraBold, fontSize: 26 },
   primaryBadge: { borderRadius: 999, paddingHorizontal: 7, paddingVertical: 3 },
   primaryBadgeText: { color: '#FEFEFE', fontFamily: fonts.bodyBold, fontSize: 7, letterSpacing: 0.8 },
-  cityTime: { color: 'rgba(254,254,254,0.72)', fontFamily: fonts.body, fontSize: 11 },
-  condition: { color: '#FEFEFE', fontFamily: fonts.bodyMedium, fontSize: 13 },
-  stale: { color: '#FEFEFE', fontFamily: fonts.bodyBold, fontSize: 7, letterSpacing: 0.8 },
+  cityTime: { fontFamily: fonts.body, fontSize: 11 },
+  condition: { fontFamily: fonts.bodyMedium, fontSize: 13 },
+  stale: { fontFamily: fonts.bodyBold, fontSize: 7, letterSpacing: 0.8 },
   tempColumn: { alignItems: 'flex-end', justifyContent: 'space-between', position: 'absolute', right: 16, top: 12 },
-  temperature: { color: '#FEFEFE', fontFamily: fonts.displayBold, fontSize: 50, lineHeight: 52 },
-  highLow: { color: '#FEFEFE', fontFamily: fonts.bodyMedium, fontSize: 11, marginTop: 46 },
+  temperature: { fontFamily: fonts.displayBold, fontSize: 50, lineHeight: 52 },
+  highLow: { fontFamily: fonts.bodyMedium, fontSize: 11, marginTop: 46 },
   weatherIcon: { bottom: 15, position: 'absolute', right: 16 },
   footer: { fontFamily: fonts.body, fontSize: 11, marginTop: spacing.lg, textAlign: 'center' },
 });

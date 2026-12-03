@@ -14,15 +14,18 @@ import { fonts } from '../theme/tokens';
 interface ScreenHeaderProps {
   title: string;
   back?: boolean;
+  foregroundColor?: string;
 }
 
 export function ScreenHeader({
   title,
   back = true,
+  foregroundColor,
 }: ScreenHeaderProps) {
   const router = useRouter();
   const { colors } = useAppTheme();
   const { language } = useLanguage();
+  const foreground = foregroundColor ?? colors.white;
 
   return (
     <View style={styles.row}>
@@ -34,7 +37,7 @@ export function ScreenHeader({
           style={styles.side}
         >
           <Ionicons
-            color={colors.white}
+            color={foreground}
             name="chevron-back"
             size={25}
           />
@@ -42,7 +45,7 @@ export function ScreenHeader({
       ) : (
         <View style={styles.side} />
       )}
-      <Text style={[styles.title, { color: colors.white }]}> 
+      <Text style={[styles.title, { color: foreground }]}>
         {title}
       </Text>
       <View style={styles.side} />

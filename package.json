@@ -22,7 +22,8 @@
     "check:account-deletion": "node scripts/check-account-deletion.mjs",
     "check:ios-distribution": "node --test scripts/check-ios-distribution.mjs",
     "check:apple-auth": "node --test scripts/check-apple-auth.mjs",
-    "check:ios-preflight": "node scripts/check-ios-preflight.cjs"
+    "check:ios-preflight": "node scripts/check-ios-preflight.cjs",
+    "check:theme-contrast": "node --test scripts/check-theme-contrast.mjs"
   },
   "dependencies": {
     "@expo-google-fonts/barlow-condensed": "^0.4.1",

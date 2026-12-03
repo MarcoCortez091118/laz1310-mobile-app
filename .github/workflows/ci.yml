@@ -78,6 +78,9 @@ jobs:
       - name: Verify approved light and dark vinyl assets
         run: npm run check:vinyl-theme
 
+      - name: Verify theme navigation, persistence and action contrast
+        run: npm run check:theme-contrast
+
       - name: Verify subtle red corner brush artwork and layout
         run: npm run check:background-brush
 

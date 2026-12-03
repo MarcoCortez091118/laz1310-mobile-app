@@ -1,6 +1,8 @@
 export const darkColors = {
   black: '#050101',
   red: '#D30A12',
+  accentText: '#FF595E',
+  onAccent: '#FEFEFE',
   burgundy: '#2F0908',
   white: '#FEFEFE',
   gray: '#8A8A8A',
@@ -13,18 +15,27 @@ export const darkColors = {
 export const lightColors = {
   black: '#F8F7F7',
   red: '#D30A12',
+  accentText: '#B30A11',
+  onAccent: '#FEFEFE',
   burgundy: '#FFFFFF',
   white: '#111012',
   gray: '#68636B',
   surface: '#FFFFFF',
   surfaceElevated: '#F1ECEC',
   border: 'rgba(17,16,18,0.10)',
-  muted: '#77717A',
+  muted: '#625D65',
 } as const;
 
 export type ThemePreference = 'dark' | 'light';
 export type ThemeColors = {
   [K in keyof typeof darkColors]: string;
+};
+
+// Blend arbitrary published artwork into the selected opaque canvas; even
+// an all-white image must not turn dark mode into a light screen.
+export const backgroundImageOpacity: Record<ThemePreference, number> = {
+  dark: 0.12,
+  light: 0.08,
 };
 
 export const themeColors: Record<ThemePreference, ThemeColors> = {

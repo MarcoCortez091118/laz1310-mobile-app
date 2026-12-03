@@ -230,7 +230,7 @@ export default function AuthScreen() {
       </Pressable>
 
       <ScrollView contentContainerStyle={styles.step} keyboardShouldPersistTaps="handled">
-        <Text style={[styles.stepEyebrow, { color: colors.red }]}>
+        <Text style={[styles.stepEyebrow, { color: colors.accentText }]}>
           {isRegister ? (english ? 'SIGN UP' : 'REGISTRO') : (english ? 'SIGN IN' : 'INICIAR SESIÓN')}
         </Text>
         <Text style={[styles.stepTitle, { color: colors.white }]}>{copy[0]}</Text>
@@ -315,7 +315,7 @@ export default function AuthScreen() {
                 onPress={() => router.push('/profile/settings/privacy-policy')}
                 style={styles.policyLink}
               >
-                <Text style={[styles.policyLinkText, { color: colors.red }]}>
+                <Text style={[styles.policyLinkText, { color: colors.accentText }]}>
                   {english ? 'READ PRIVACY POLICY →' : 'LEER POLÍTICA DE PRIVACIDAD →'}
                 </Text>
               </Pressable>
