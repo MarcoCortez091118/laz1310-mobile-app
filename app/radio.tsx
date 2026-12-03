@@ -118,7 +118,7 @@ export default function RadioScreen() {
         </View>
 
         <View style={[styles.infoCard, { backgroundColor: colors.surfaceElevated, borderColor: colors.border }]}>
-          <Text style={[styles.eyebrow, { color: colors.red }]}>
+          <Text style={[styles.eyebrow, { color: colors.accentText }]}>
             {english ? 'ON AIR NOW' : 'AHORA AL AIRE'}
           </Text>
           <Text style={[styles.nowTitle, { color: colors.white }]}>

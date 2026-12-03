@@ -101,7 +101,7 @@ export default function WeatherDetailScreen() {
     >
       <SafeAreaView edges={['top']} style={styles.safe}>
         <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <ScreenHeader title={english ? 'Weather' : 'Clima'} />
+        <ScreenHeader foregroundColor={colors.onAccent} title={english ? 'Weather' : 'Clima'} />
 
         {loading ? (
           <View style={styles.state}>
@@ -115,7 +115,7 @@ export default function WeatherDetailScreen() {
         {!loading && error ? (
           <View style={[styles.errorCard, { backgroundColor: colors.surfaceElevated, borderColor: colors.border }]}>
             <Ionicons color={colors.red} name="cloud-offline-outline" size={32} />
-            <Text style={[styles.errorText, { color: '#FEFEFE' }]}>{error}</Text>
+            <Text style={[styles.errorText, { color: colors.white }]}>{error}</Text>
             <PrimaryButton label={english ? 'Retry' : 'Reintentar'} onPress={() => void load()} secondary />
           </View>
         ) : null}

@@ -556,7 +556,7 @@ export default function DynamicsParticipationScreen() {
                         />
                         {values[field.key] && validation[field.key] ? (
                           <Text
-                            style={[styles.fieldError, { color: colors.red }]}
+                            style={[styles.fieldError, { color: colors.accentText }]}
                           >
                             {validation[field.key]}
                           </Text>
@@ -621,7 +621,7 @@ export default function DynamicsParticipationScreen() {
                   <Pressable
                     onPress={() => void Linking.openURL(campaign.termsUrl)}
                   >
-                    <Text style={[styles.link, { color: colors.red }]}>
+                    <Text style={[styles.link, { color: colors.accentText }]}>
                       {english ? 'Read terms' : 'Leer bases'}
                     </Text>
                   </Pressable>
@@ -649,7 +649,7 @@ export default function DynamicsParticipationScreen() {
                   <Pressable
                     onPress={() => void Linking.openURL(campaign.privacyUrl)}
                   >
-                    <Text style={[styles.link, { color: colors.red }]}>
+                    <Text style={[styles.link, { color: colors.accentText }]}>
                       {english
                         ? 'Read privacy policy'
                         : 'Leer privacidad'}
@@ -658,7 +658,7 @@ export default function DynamicsParticipationScreen() {
                 </View>
 
                 {campaign.status !== 'active' ? (
-                  <Text style={[styles.warningText, { color: colors.red }]}>
+                  <Text style={[styles.warningText, { color: colors.accentText }]}>
                     {english
                       ? 'This prize is not accepting entries right now.'
                       : 'Este premio no acepta participaciones en este momento.'}
@@ -666,7 +666,7 @@ export default function DynamicsParticipationScreen() {
                 ) : null}
 
                 {submitError ? (
-                  <Text style={[styles.submitError, { color: colors.red }]}>
+                  <Text style={[styles.submitError, { color: colors.accentText }]}>
                     {submitError}
                   </Text>
                 ) : null}

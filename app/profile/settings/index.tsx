@@ -93,7 +93,7 @@ export default function SettingsScreen() {
                 </Text>
               </View>
               {row.id === 'appearance' ? (
-                <Text style={[styles.value, { color: colors.red }]}>
+                <Text style={[styles.value, { color: colors.accentText }]}>
                   {preference === 'dark'
                     ? english
                       ? 'Dark'
@@ -104,7 +104,7 @@ export default function SettingsScreen() {
                 </Text>
               ) : null}
               {row.id === 'language' ? (
-                <Text style={[styles.value, { color: colors.red }]}>
+                <Text style={[styles.value, { color: colors.accentText }]}>
                   {language === 'en' ? 'English' : 'Español'}
                 </Text>
               ) : null}

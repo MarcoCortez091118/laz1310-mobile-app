@@ -41,7 +41,7 @@ export function PrimaryButton({
       <Text
         style={[
           styles.label,
-          { color: secondary ? colors.white : '#FEFEFE' },
+          { color: secondary ? colors.white : colors.onAccent },
         ]}
       >
         {label}

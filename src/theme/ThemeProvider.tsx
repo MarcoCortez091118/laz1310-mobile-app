@@ -6,6 +6,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from 'react';
 
@@ -31,6 +32,7 @@ export function ThemeProvider({ children }: PropsWithChildren) {
   const [preference, setPreferenceState] =
     useState<ThemePreference>('dark');
   const [hydrated, setHydrated] = useState(false);
+  const manuallySelected = useRef(false);
 
   useEffect(() => {
     let mounted = true;
@@ -39,11 +41,13 @@ export function ThemeProvider({ children }: PropsWithChildren) {
       .then((stored) => {
         if (
           mounted &&
+          !manuallySelected.current &&
           (stored === 'dark' || stored === 'light')
         ) {
           setPreferenceState(stored);
         }
       })
+      .catch(() => { /* Keep the default if local storage is unavailable. */ })
       .finally(() => {
         if (mounted) {
           setHydrated(true);
@@ -57,8 +61,11 @@ export function ThemeProvider({ children }: PropsWithChildren) {
 
   const setPreference = useCallback(
     (next: ThemePreference) => {
+      manuallySelected.current = true;
       setPreferenceState(next);
-      void AsyncStorage.setItem(THEME_STORAGE_KEY, next);
+      void AsyncStorage.setItem(THEME_STORAGE_KEY, next).catch(() => {
+        // The current session still uses the selected appearance.
+      });
     },
     [],
   );

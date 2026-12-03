@@ -125,7 +125,7 @@ export default function ProgramsScreen() {
         }
         showsVerticalScrollIndicator={false}
       >
-        <Text style={[styles.eyebrow, { color: colors.red }]}>
+        <Text style={[styles.eyebrow, { color: colors.accentText }]}>
           {english ? 'LA Z 1310 · SCHEDULE' : 'LA Z 1310 · PROGRAMACIÓN'}
         </Text>
         <Text style={[styles.title, { color: colors.white }]}>
@@ -162,7 +162,7 @@ export default function ProgramsScreen() {
                 <Text
                   style={[
                     styles.filterText,
-                    { color: active ? '#FEFEFE' : colors.muted },
+                    { color: active ? colors.onAccent : colors.white },
                   ]}
                 >
                   {label}
@@ -217,7 +217,7 @@ export default function ProgramsScreen() {
               <Text style={[styles.sectionTitle, { color: colors.white }]}>
                 {english ? 'Now & upcoming' : 'Ahora y próximos'}
               </Text>
-              <Text style={[styles.count, { color: colors.red }]}>
+              <Text style={[styles.count, { color: colors.accentText }]}>
                 {visiblePrograms.length}
               </Text>
             </View>
@@ -279,7 +279,7 @@ export default function ProgramsScreen() {
                 { opacity: pressed ? 0.7 : 1 },
               ]}
             >
-              <Text style={[styles.weekToggleText, { color: colors.red }]}>
+              <Text style={[styles.weekToggleText, { color: colors.accentText }]}>
                 {showWeekly
                   ? english
                     ? 'HIDE WEEKLY SCHEDULE ↑'
@@ -329,7 +329,7 @@ export default function ProgramsScreen() {
                                 <Text
                                   style={[
                                     styles.slotTime,
-                                    { color: colors.red },
+                                    { color: colors.accentText },
                                   ]}
                                 >
                                   {formatProgramTime(slot.startsAt)} –{' '}

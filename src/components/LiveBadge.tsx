@@ -13,7 +13,7 @@ export function LiveBadge({ live = true, compact = false }: LiveBadgeProps) {
   const { colors } = useAppTheme();
   const { language } = useLanguage();
   const english = language === 'en';
-  const stateColor = live ? colors.red : colors.gray;
+  const stateColor = live ? colors.accentText : colors.gray;
 
   return (
     <View

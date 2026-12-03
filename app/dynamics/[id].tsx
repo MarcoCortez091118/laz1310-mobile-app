@@ -165,7 +165,7 @@ export default function DynamicDetailScreen() {
             </View>
 
             <Text style={[styles.title, { color: colors.white }]}>{campaign.title}</Text>
-            <Text style={[styles.deadline, { color: colors.red }]}>{dynamicDeadline(campaign.endsAt, campaign.timezone, language)}</Text>
+            <Text style={[styles.deadline, { color: colors.accentText }]}>{dynamicDeadline(campaign.endsAt, campaign.timezone, language)}</Text>
             <Text style={[styles.description, { color: colors.muted }]}>{campaign.description}</Text>
 
             <View style={styles.metaRow}>
@@ -253,13 +253,13 @@ export default function DynamicDetailScreen() {
             />
 
             <View style={styles.legalRow}>
-              <Pressable onPress={() => void Linking.openURL(campaign.termsUrl)}><Text style={[styles.legal, { color: colors.red }]}>{english ? 'Terms & conditions' : 'Bases y condiciones'}</Text></Pressable>
-              <Pressable onPress={() => void Linking.openURL(campaign.privacyUrl)}><Text style={[styles.legal, { color: colors.red }]}>{english ? 'Privacy' : 'Privacidad'}</Text></Pressable>
+              <Pressable onPress={() => void Linking.openURL(campaign.termsUrl)}><Text style={[styles.legal, { color: colors.accentText }]}>{english ? 'Terms & conditions' : 'Bases y condiciones'}</Text></Pressable>
+              <Pressable onPress={() => void Linking.openURL(campaign.privacyUrl)}><Text style={[styles.legal, { color: colors.accentText }]}>{english ? 'Privacy' : 'Privacidad'}</Text></Pressable>
             </View>
 
             <Link href="/dynamics" asChild>
               <Pressable style={styles.backToList}>
-                <Text style={[styles.backToListText, { color: colors.red }]}>{english ? 'View all prizes' : 'Ver todos los premios'}</Text>
+                <Text style={[styles.backToListText, { color: colors.accentText }]}>{english ? 'View all prizes' : 'Ver todos los premios'}</Text>
               </Pressable>
             </Link>
           </>

@@ -121,7 +121,7 @@ export default function NotificationsScreen() {
             <Ionicons color={colors.white} name="chevron-back" size={22} />
           </Pressable>
           <View style={styles.headerCopy}>
-            <Text style={[styles.eyebrow, { color: colors.red }]}>
+            <Text style={[styles.eyebrow, { color: colors.accentText }]}>
               {english ? 'YOUR LA Z INBOX' : 'TU BUZÓN DE LA Z'}
             </Text>
             <Text style={[styles.title, { color: colors.white }]}>
@@ -166,7 +166,7 @@ export default function NotificationsScreen() {
               </Text>
               {unread ? (
                 <Pressable onPress={() => void readAll()}>
-                  <Text style={[styles.readAll, { color: colors.red }]}>
+                  <Text style={[styles.readAll, { color: colors.accentText }]}>
                     {english ? 'Mark all read' : 'Marcar todas leídas'}
                   </Text>
                 </Pressable>

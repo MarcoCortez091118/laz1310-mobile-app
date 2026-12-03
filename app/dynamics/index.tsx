@@ -185,7 +185,7 @@ export default function DynamicsListScreen() {
 
                 <View style={styles.copy}>
                   <Text numberOfLines={2} style={[styles.itemTitle, { color: colors.white }]}>{item.title}</Text>
-                  <Text style={[styles.deadline, { color: colors.red }]}>{dynamicDeadline(item.endsAt, item.timezone, language)}</Text>
+                  <Text style={[styles.deadline, { color: colors.accentText }]}>{dynamicDeadline(item.endsAt, item.timezone, language)}</Text>
                   <Text numberOfLines={1} style={[styles.context, { color: colors.muted }]}>{item.context}</Text>
                   <Text style={[styles.type, { color: colors.muted }]}>
                     {item.participation.type === 'form'

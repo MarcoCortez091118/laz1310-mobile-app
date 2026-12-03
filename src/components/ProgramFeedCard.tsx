@@ -125,7 +125,7 @@ export function ProgramFeedCard({
           {!program.imageUrl ? (
             <View style={styles.fallbackCopy}>
               {artworkLines.slice(0, 2).map((line) => (
-                <Text key={line} numberOfLines={1} style={styles.fallbackTitle}>
+                <Text key={line} numberOfLines={1} style={[styles.fallbackTitle, { color: colors.white }]}>
                   {line}
                 </Text>
               ))}
@@ -146,7 +146,7 @@ export function ProgramFeedCard({
             <Text
               style={[
                 styles.statusText,
-                { color: live ? '#FEFEFE' : colors.muted },
+                { color: live ? colors.onAccent : colors.muted },
               ]}
             >
               {statusLabel(state, language)}
@@ -175,7 +175,7 @@ export function ProgramFeedCard({
             numberOfLines={2}
             style={[
               styles.schedule,
-              { color: live ? colors.red : colors.white },
+              { color: live ? colors.accentText : colors.white },
             ]}
           >
             {schedule}
@@ -208,9 +208,9 @@ export function ProgramFeedCard({
           ]}
         >
           {reminderActive && !live ? (
-            <Ionicons color="#FEFEFE" name="notifications" size={13} />
+            <Ionicons color={colors.onAccent} name="notifications" size={13} />
           ) : null}
-          <Text style={styles.actionText}>
+          <Text style={[styles.actionText, { color: live || reminderActive ? colors.onAccent : colors.white }]}>
             {primaryLabel(state, language, reminderActive)}
           </Text>
         </Pressable>
@@ -226,7 +226,7 @@ export function ProgramFeedCard({
             },
           ]}
         >
-          <Text style={styles.actionText}>
+          <Text style={[styles.actionText, { color: colors.white }]}>
             {language === 'en' ? 'VIEW DETAILS' : 'VER DETALLES'}
           </Text>
         </Pressable>
@@ -270,7 +270,6 @@ const styles = StyleSheet.create({
     top: 31,
   },
   fallbackTitle: {
-    color: '#FEFEFE',
     fontFamily: fonts.displayBlack,
     fontSize: 18,
     lineHeight: 17,
@@ -324,7 +323,6 @@ const styles = StyleSheet.create({
     paddingVertical: 11,
   },
   actionText: {
-    color: '#FEFEFE',
     fontFamily: fonts.bodyBold,
     fontSize: 10,
   },

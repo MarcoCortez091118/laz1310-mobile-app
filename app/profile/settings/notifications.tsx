@@ -208,7 +208,7 @@ export default function NotificationSettingsScreen() {
           </View>
 
           {push.permission === 'denied' ? (
-            <Text onPress={() => void Linking.openSettings()} style={[styles.settingsLink, { color: colors.red }]}>
+            <Text onPress={() => void Linking.openSettings()} style={[styles.settingsLink, { color: colors.accentText }]}>
               {english ? 'Open system settings' : 'Abrir configuración del sistema'}
             </Text>
           ) : null}

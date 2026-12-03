@@ -61,7 +61,7 @@ export function MiniPlayer({ visible, onDismiss }: MiniPlayerProps) {
           <Text style={[styles.title, { color: colors.white }]}>LA Z 1310</Text>
           <Text
             numberOfLines={1}
-            style={[styles.subtitle, { color: colors.red }]}
+            style={[styles.subtitle, { color: colors.accentText }]}
           >
             {state === 'reconnecting'
               ? english

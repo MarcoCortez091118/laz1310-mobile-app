@@ -138,7 +138,7 @@ export default function ProgramDetailScreen() {
             <Text style={[styles.body, { color: colors.muted }]}>{error}</Text>
           ) : null}
           <Pressable onPress={() => router.back()}>
-            <Text style={[styles.link, { color: colors.red }]}>
+            <Text style={[styles.link, { color: colors.accentText }]}>
               {english ? 'GO BACK' : 'REGRESAR'}
             </Text>
           </Pressable>
@@ -165,7 +165,7 @@ export default function ProgramDetailScreen() {
             <Ionicons color={colors.white} name="chevron-back" size={18} />
           </Pressable>
           <View>
-            <Text style={[styles.eyebrow, { color: colors.red }]}>
+            <Text style={[styles.eyebrow, { color: colors.accentText }]}>
               {english ? 'PROGRAM' : 'PROGRAMA'}
             </Text>
             <Text style={[styles.station, { color: colors.white }]}>
@@ -192,7 +192,7 @@ export default function ProgramDetailScreen() {
           )}
 
           {!program.imageUrl ? (
-            <Text style={styles.heroFallback}>
+            <Text style={[styles.heroFallback, { color: colors.white }]}>
               {program.name.toUpperCase()}
             </Text>
           ) : null}
@@ -220,7 +220,7 @@ export default function ProgramDetailScreen() {
               : `Con ${program.hostName} · ${program.stationName}`}
           </Text>
         ) : null}
-        <Text style={[styles.scheduleLead, { color: colors.red }]}>
+        <Text style={[styles.scheduleLead, { color: colors.accentText }]}>
           {scheduleLines[0] ??
             (english ? 'Schedule TBD' : 'Horario por definir')}
         </Text>
@@ -234,7 +234,7 @@ export default function ProgramDetailScreen() {
               { backgroundColor: colors.red, opacity: pressed ? 0.75 : 1 },
             ]}
           >
-            <Text style={styles.buttonText}>
+            <Text style={[styles.buttonText, { color: colors.onAccent }]}>
               {english ? 'LISTEN LIVE' : 'ESCUCHAR EN VIVO'}
             </Text>
           </Pressable>
@@ -255,7 +255,7 @@ export default function ProgramDetailScreen() {
               name={reminder ? 'notifications' : 'notifications-outline'}
               size={14}
             />
-            <Text style={styles.buttonText}>
+            <Text style={[styles.buttonText, { color: colors.white }]}>
               {reminder
                 ? english
                   ? 'REMINDER ✓'
@@ -379,7 +379,7 @@ export default function ProgramDetailScreen() {
             </Text>
 
             {actionError ? (
-              <Text style={[styles.actionError, { color: colors.red }]}>
+              <Text style={[styles.actionError, { color: colors.accentText }]}>
                 {actionError}
               </Text>
             ) : null}
@@ -476,7 +476,6 @@ const styles = StyleSheet.create({
     width: 230,
   },
   heroFallback: {
-    color: '#FEFEFE',
     fontFamily: fonts.displayBlack,
     fontSize: 36,
     left: 18,
@@ -532,7 +531,6 @@ const styles = StyleSheet.create({
     paddingVertical: 11,
   },
   buttonText: {
-    color: '#FEFEFE',
     fontFamily: fonts.bodyBold,
     fontSize: 10,
   },

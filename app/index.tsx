@@ -31,7 +31,7 @@ export default function SplashRoute() {
       <View style={styles.center}>
         <BrandLogo width={188} />
         <Text style={[styles.city, { color: colors.white }]}>DETROIT, MI</Text>
-        <Text style={[styles.slogan, { color: colors.red }]}>MARCANDO TERRITORIO</Text>
+        <Text style={[styles.slogan, { color: colors.accentText }]}>MARCANDO TERRITORIO</Text>
       </View>
     </View>
   );

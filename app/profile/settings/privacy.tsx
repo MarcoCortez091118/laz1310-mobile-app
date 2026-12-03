@@ -195,7 +195,7 @@ export default function PrivacyScreen() {
           <Text style={[styles.message, { color: '#56C985' }]}>{message}</Text>
         ) : null}
         {error ? (
-          <Text style={[styles.message, { color: colors.red }]}>{error}</Text>
+          <Text style={[styles.message, { color: colors.accentText }]}>{error}</Text>
         ) : null}
 
         <Text style={[styles.supportHeading, { color: colors.white }]}>

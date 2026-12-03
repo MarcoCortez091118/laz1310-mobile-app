@@ -92,7 +92,7 @@ export default function EditProfileScreen() {
           </Text>
         </View>
 
-        {error ? <Text style={[styles.error, { color: colors.red }]}>{error}</Text> : null}
+        {error ? <Text style={[styles.error, { color: colors.accentText }]}>{error}</Text> : null}
 
         <View style={styles.actions}>
           <PrimaryButton

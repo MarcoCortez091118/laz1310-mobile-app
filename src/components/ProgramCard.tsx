@@ -99,7 +99,7 @@ export function ProgramCard({
         ) : null}
         <Text
           numberOfLines={2}
-          style={[styles.schedule, { color: colors.red }]}
+          style={[styles.schedule, { color: colors.accentText }]}
         >
           {schedule}
         </Text>
